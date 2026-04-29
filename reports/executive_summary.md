@@ -30,7 +30,7 @@
 5. Extend the data model with margin, supplier, and actual lead-time fields to support more realistic working-capital optimization.
 
 ## Next Steps
-- Build the Power BI dashboard from the provided specification and cleaned analytical layer.
+- Operationalize the Power BI dashboard with scheduled refresh and stakeholder distribution.
 - Productionize the SQL views as a semantic model feeding executive KPI cards and planner worklists.
 - Add service-level targets by category and alerting for stockout-risk SKUs.
 - Validate the two-day lead-time assumption with supply chain stakeholders and run scenario analysis.

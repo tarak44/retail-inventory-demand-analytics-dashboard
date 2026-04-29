@@ -144,7 +144,6 @@ Retail Inventory & Demand Analytics Dashboard/
 |   |-- revenue_trend.png
 |   |-- sku_pareto.png
 |   `-- top_skus.png
-|-- build_project.py
 |-- requirements.txt
 `-- README.md
 ```
