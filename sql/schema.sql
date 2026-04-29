@@ -1,0 +1,93 @@
+-- Retail Inventory & Demand Analytics Dashboard
+-- Target dialect: PostgreSQL / ANSI SQL
+
+DROP TABLE IF EXISTS retail_inventory_raw;
+DROP TABLE IF EXISTS retail_inventory_cleaned;
+
+CREATE TABLE retail_inventory_raw (
+    date DATE NOT NULL,
+    store_id VARCHAR(10) NOT NULL,
+    product_id VARCHAR(10) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    region VARCHAR(50) NOT NULL,
+    inventory_level INTEGER NOT NULL,
+    units_sold INTEGER NOT NULL,
+    units_ordered INTEGER NOT NULL,
+    demand_forecast NUMERIC(12, 2) NOT NULL,
+    price NUMERIC(12, 2) NOT NULL,
+    discount NUMERIC(5, 2) NOT NULL,
+    weather_condition VARCHAR(30) NOT NULL,
+    holiday_promotion INTEGER NOT NULL,
+    competitor_pricing NUMERIC(12, 2) NOT NULL,
+    seasonality VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE retail_inventory_cleaned (
+    date DATE NOT NULL,
+    store_id VARCHAR(10) NOT NULL,
+    product_id VARCHAR(10) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    region VARCHAR(50) NOT NULL,
+    inventory_level INTEGER NOT NULL,
+    units_sold INTEGER NOT NULL,
+    units_ordered INTEGER NOT NULL,
+    demand_forecast NUMERIC(12, 2) NOT NULL,
+    price NUMERIC(12, 2) NOT NULL,
+    discount NUMERIC(5, 2) NOT NULL,
+    weather_condition VARCHAR(30) NOT NULL,
+    holiday_promotion INTEGER NOT NULL,
+    competitor_pricing NUMERIC(12, 2) NOT NULL,
+    seasonality VARCHAR(20) NOT NULL,
+    source_category VARCHAR(50) NOT NULL,
+    source_region VARCHAR(50) NOT NULL,
+    demand_forecast_raw NUMERIC(12, 2) NOT NULL,
+    discount_rate NUMERIC(8, 4) NOT NULL,
+    gross_sales NUMERIC(18, 2) NOT NULL,
+    net_price NUMERIC(12, 2) NOT NULL,
+    net_revenue NUMERIC(18, 2) NOT NULL,
+    markdown_value NUMERIC(18, 2) NOT NULL,
+    ending_inventory_units INTEGER NOT NULL,
+    inventory_position_units INTEGER NOT NULL,
+    inventory_value NUMERIC(18, 2) NOT NULL,
+    gross_inventory_value NUMERIC(18, 2) NOT NULL,
+    forecast_error_units NUMERIC(12, 2) NOT NULL,
+    abs_forecast_error_units NUMERIC(12, 2) NOT NULL,
+    price_index_vs_competitor NUMERIC(12, 4) NOT NULL,
+    competitive_gap_pct NUMERIC(12, 4) NOT NULL,
+    is_discounted INTEGER NOT NULL,
+    month DATE NOT NULL,
+    quarter VARCHAR(10) NOT NULL,
+    year INTEGER NOT NULL,
+    month_name VARCHAR(3) NOT NULL,
+    week_start DATE NOT NULL,
+    day_name VARCHAR(12) NOT NULL,
+    sku_velocity_7d NUMERIC(12, 2),
+    sku_velocity_30d NUMERIC(12, 2),
+    rolling_30d_units_sold NUMERIC(12, 2),
+    demand_volatility_30d NUMERIC(12, 2),
+    demand_cv_30d NUMERIC(12, 4),
+    forecast_accuracy_pct NUMERIC(12, 4),
+    lead_time_days_assumed INTEGER NOT NULL,
+    safety_stock_units NUMERIC(12, 2),
+    reorder_point_units NUMERIC(12, 2),
+    recommended_reorder_qty NUMERIC(12, 2),
+    days_of_cover NUMERIC(12, 2),
+    realized_stockout_flag INTEGER NOT NULL,
+    stockout_risk_flag INTEGER NOT NULL,
+    overstock_flag INTEGER NOT NULL,
+    dead_stock_flag INTEGER NOT NULL,
+    unmet_demand_units NUMERIC(12, 2) NOT NULL,
+    lost_revenue_from_stockouts NUMERIC(18, 2) NOT NULL,
+    lead_time_exposure_units NUMERIC(12, 2) NOT NULL,
+    lead_time_exposure_value NUMERIC(18, 2) NOT NULL,
+    overstock_units NUMERIC(12, 2) NOT NULL,
+    overstock_value NUMERIC(18, 2) NOT NULL,
+    inventory_value_at_risk NUMERIC(18, 2) NOT NULL,
+    inventory_health_segment VARCHAR(20) NOT NULL,
+    velocity_segment VARCHAR(20) NOT NULL,
+    volatility_segment VARCHAR(20) NOT NULL
+);
+
+CREATE INDEX idx_cleaned_date ON retail_inventory_cleaned(date);
+CREATE INDEX idx_cleaned_store_product ON retail_inventory_cleaned(store_id, product_id);
+CREATE INDEX idx_cleaned_category ON retail_inventory_cleaned(category);

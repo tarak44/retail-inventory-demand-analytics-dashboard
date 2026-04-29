@@ -1,0 +1,11 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.temp
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+*.pbix.lock
