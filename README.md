@@ -155,9 +155,6 @@ Retail Inventory & Demand Analytics Dashboard/
 4. Open `dashboard/Retail Inventory & Demand Analytics Dashboard.pbix` in Power BI Desktop to inspect the interactive dashboard.
 5. Read `reports/executive_summary.md` for the management-style narrative summary.
 
-## Resume-Ready Project Summary
-Designed and delivered an end-to-end retail inventory and demand analytics solution using Python, SQL, and Power BI. Built a cleaned analytical layer from store-SKU operational data, engineered executive KPIs for revenue, stockout risk, inventory productivity, and replenishment planning, and translated findings into a three-page Power BI dashboard plus stakeholder-ready written recommendations.
-
 ## Notes
 - The source data contains inconsistent category and region assignments, which were standardized in the cleaned analytical layer.
 - Stockout risk in this project is modeled as a low-days-of-cover signal, not only as a realized zero-inventory event.
